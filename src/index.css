@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: dark: utilities apply when .dark is on any ancestor */
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    @apply bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 antialiased;
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  /* ── Buttons ─── min-h-[44px] for mobile touch targets */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[44px] rounded-lg font-medium text-sm transition-all duration-150 cursor-pointer select-none
+           disabled:opacity-50 disabled:cursor-not-allowed
+           bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900
+           hover:bg-gray-700 dark:hover:bg-gray-200 active:bg-gray-800;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[44px] rounded-lg font-medium text-sm transition-all duration-150 cursor-pointer select-none
+           disabled:opacity-50 disabled:cursor-not-allowed
+           bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200
+           border border-gray-200 dark:border-gray-600
+           hover:bg-gray-50 dark:hover:bg-gray-700 active:bg-gray-100 dark:active:bg-gray-600;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[44px] rounded-lg font-medium text-sm transition-all duration-150 cursor-pointer select-none
+           disabled:opacity-50 disabled:cursor-not-allowed
+           bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400
+           border border-red-100 dark:border-red-800
+           hover:bg-red-100 dark:hover:bg-red-900/30;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 min-h-[44px] rounded-lg font-medium text-sm transition-all duration-150 cursor-pointer select-none
+           disabled:opacity-50 disabled:cursor-not-allowed
+           text-gray-600 dark:text-gray-400
+           hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-gray-900 dark:hover:text-gray-100;
+  }
+
+  /* ── Forms */
+  .input {
+    @apply w-full px-3 py-2.5 min-h-[44px] rounded-lg
+           border border-gray-200 dark:border-gray-600
+           bg-white dark:bg-gray-800
+           text-sm text-gray-900 dark:text-gray-100
+           placeholder-gray-400 dark:placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-gray-900/20 dark:focus:ring-gray-100/20 focus:border-gray-400 dark:focus:border-gray-500
+           transition-all;
+  }
+  .textarea {
+    @apply w-full px-3 py-2.5 rounded-lg
+           border border-gray-200 dark:border-gray-600
+           bg-white dark:bg-gray-800
+           text-sm text-gray-900 dark:text-gray-100
+           placeholder-gray-400 dark:placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-gray-900/20 dark:focus:ring-gray-100/20 focus:border-gray-400 dark:focus:border-gray-500
+           transition-all resize-none;
+  }
+  .label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1;
+  }
+
+  /* ── Cards */
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm;
+  }
+
+  /* ── Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+/* ── Print styles */
+@media print {
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+  }
+
+  .card {
+    border: 1px solid #e5e7eb !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    background: white !important;
+  }
+
+  /* Recipe print layout */
+  .print-recipe-title {
+    font-size: 22pt;
+    font-weight: 700;
+    margin-bottom: 8pt;
+  }
+
+  ol, ul {
+    break-inside: avoid;
+  }
+
+  li {
+    break-inside: avoid;
+  }
+}
